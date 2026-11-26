@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ro">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ce facem împreună</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: manual de montaj. Cutia cu piese sus, apoi pași numerotați mari, fiecare cu caseta galbenă de piese și condiția „gata când”. */
+:root{
+  --paper:#eef2f5; --sheet:#ffffff; --ink:#15233b; --muted:#56657a; --line:#c6d0db;
+  --part:#f3c432; --part-ink:#1c1600; --stop:#b8321f; --ok:#1f6e4a;
+  --f-display:"Archivo","Arial Narrow",sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161f; --sheet:#18202b; --ink:#e4eaf1; --muted:#9aa8b8; --line:#2f3b4a;
+  --part:#e8b923; --part-ink:#1c1600; --stop:#ef6a55; --ok:#5cc28f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161f; --sheet:#18202b; --ink:#e4eaf1; --muted:#9aa8b8; --line:#2f3b4a;
+  --part:#e8b923; --part-ink:#1c1600; --stop:#ef6a55; --ok:#5cc28f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--f-body);margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding-block:40px 80px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;font-stretch:80%;line-height:.95}
+h2{font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:800;font-stretch:85%;margin-top:64px}
+h3{font-size:1.15rem;font-weight:700}
+p{max-width:66ch;margin:.6em 0}
+.mono,td.r,.price{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.small{font-size:.88rem;color:var(--muted)}
+.head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;border-bottom:3px solid var(--ink);padding-bottom:20px}
+.head .meta{font-family:var(--f-mono);font-size:.8rem;text-align:right;color:var(--muted)}
+.lead{font-size:1.1rem;margin-top:18px}
+.private{display:inline-block;margin-top:14px;border:2px solid var(--stop);color:var(--stop);font-family:var(--f-mono);font-size:.78rem;padding:3px 8px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-family:var(--f-mono);font-size:.85rem}
+nav.toc a{color:var(--ink)}
+a:focus-visible{outline:3px solid var(--part);outline-offset:2px}
+
+/* cutia cu piese */
+.box-label{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:28px}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px;margin-top:10px}
+.part{background:var(--sheet);border:1.5px solid var(--line);padding:14px 14px 12px;display:grid;grid-template-rows:auto auto 1fr auto;gap:6px;min-width:0}
+.part .no{font-family:var(--f-mono);font-weight:700;font-size:.8rem;color:var(--muted)}
+.part b{font-family:var(--f-display);font-weight:700;font-size:1.05rem;font-stretch:90%}
+.part .what{font-size:.9rem;color:var(--muted)}
+.tag{justify-self:start;background:var(--part);color:var(--part-ink);font-family:var(--f-mono);font-weight:700;font-size:.82rem;padding:2px 7px}
+.sum{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 28px;font-family:var(--f-mono);font-size:.9rem;border-top:1.5px solid var(--line);padding-top:12px}
+
+/* pașii */
+.steps{display:grid;gap:14px;margin-top:20px}
+.step{background:var(--sheet);border:1.5px solid var(--line);display:grid;grid-template-columns:88px 1fr minmax(0,260px);gap:0}
+.step .n{font-family:var(--f-mono);font-weight:700;font-size:2.8rem;line-height:1;padding:18px 0 0 18px}
+.step .body{padding:18px 20px 18px 4px;min-width:0}
+.step .body p{margin:.35em 0}
+.who{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);margin-top:2px}
+.done{margin-top:8px;font-size:.92rem}
+.done::before{content:"Gata când: ";font-weight:600;color:var(--ok)}
+.callout{background:var(--part);color:var(--part-ink);padding:14px 16px;font-size:.88rem;min-width:0}
+.callout .k{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.callout ul{margin:6px 0 0;padding-left:18px}
+.callout .h{font-family:var(--f-mono);font-weight:700;margin-top:8px}
+.gate{border:2px dashed var(--ink);padding:12px 16px;font-family:var(--f-mono);font-size:.88rem}
+
+table{border-collapse:collapse;width:100%;background:var(--sheet);border:1.5px solid var(--line);font-size:.93rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td.r,th.r{text-align:right;white-space:nowrap}
+tr.total td{font-weight:700;border-top:2px solid var(--ink)}
+.you{background:color-mix(in srgb,var(--part) 28%,transparent)}
+.tw{overflow-x:auto;margin-top:14px}
+.note{border-left:4px solid var(--stop);padding:4px 0 4px 14px;margin-top:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:14px}
+.two>div{min-width:0}
+ul.list{padding-left:20px;margin:.4em 0}
+ul.list li{margin:.3em 0}
+.check li{list-style:none;margin-left:-20px;padding-left:28px;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:.3em;width:14px;height:14px;border:2px solid var(--ink)}
+
+@media (max-width:760px){
+  .head{grid-template-columns:1fr}.head .meta{text-align:left}
+  .step{grid-template-columns:56px 1fr}
+  .step .n{font-size:2rem;padding:16px 0 0 14px}
+  .callout{grid-column:1 / -1}
+  .two{grid-template-columns:1fr}
+}
+/* scroll: pașii se montează ca piesele, caseta galbenă vine după */
+@media (prefers-reduced-motion:no-preference){
+ .js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease-out,transform .5s cubic-bezier(.2,.8,.2,1)}
+ .js .step.rv{transform:translateX(-24px)}
+ .js .step.rv .callout{opacity:0;transform:translateX(18px);transition:opacity .4s ease-out .25s,transform .4s cubic-bezier(.2,.8,.2,1) .25s}
+ .js .rv.in,.js .step.rv.in .callout{opacity:1;transform:none}
+ .js .tax tbody tr.rv{transform:none}
+ .js .tax tbody tr.rv .you{background:transparent;transition:background .6s ease-out .2s}
+ .js .tax tbody tr.rv.in .you{background:color-mix(in srgb,var(--part) 28%,transparent)}
+}
+.tax th.r{white-space:normal}
+@media (max-width:520px){.tax th,.tax td{padding:9px 8px}}
+@media print{.js .rv,.js .step.rv .callout{opacity:1!important;transform:none!important}}
+</style>
+<div class="wrap">
+<header class="head">
+  <div>
+    <h1>Ce facem împreună</h1>
+    <p class="lead">Ce vindem, ce aveți de făcut în următoarele trei săptămâni, cât câștigați și ce așteptăm unii de la alții.</p>
+  </div>
+  <div class="meta">25 nov 2026 · Előd</div>
+</header>
+
+<h2>Ce vindem</h2>
+<p>Un asistent pe WhatsApp pentru saloane și frizerii. Răspunde la mesaje și seara, și în weekend: prețuri, program, adresă. Face programări în calendar doar pe orele libere și trimite reminder cu o zi înainte. Când nu știe ceva, îl anunță pe patron. Din primul mesaj spune că e asistent automat.</p>
+<p>Mai târziu vine și vocea la telefon, peste el. Acum vindem doar WhatsApp.</p>
+<div class="tw"><table>
+  <thead><tr><th>Pachet</th><th class="r">Setup, o dată</th><th class="r">Pe lună</th><th>Pentru cine</th></tr></thead>
+  <tbody>
+  <tr><td><b>Mic</b></td><td class="r">500 lei</td><td class="r">800 lei</td><td>firmă mică, la început</td></tr>
+  <tr><td><b>Mijloc</b></td><td class="r">1.000 lei</td><td class="r">1.500 lei</td><td>salon, frizerie</td></tr>
+  <tr><td><b>Mare</b></td><td class="r">2.000 lei</td><td class="r">2.500 lei</td><td>salon mare, cu mulți clienți</td></tr>
+  </tbody>
+</table></div>
+<p class="small">Contract minim 3 luni. Prețurile sunt fără TVA. Reduceri nu dați voi: dacă cineva cere, mă întrebați pe mine.</p>
+
+<h2>Sarcina voastră, acum</h2>
+<p>Încă nu vindem. Întâi aflăm dacă patronii vor asta, iar răspunsul îl aduceți voi. Vorbiți cu <b>30 de patroni de saloane și frizerii în 2–3 săptămâni</b> și cereți la final o precomandă scrisă. Precomanda nu obligă la nimic și nu se plătește nimic.</p>
+
+<div class="steps">
+  <div class="step"><div class="n">1</div><div class="body"><h3>Lista</h3><div class="who">până vineri, 28 noiembrie</div>
+    <p>Faceți o listă cu 40 de saloane și frizerii din oraș, de pe Google Maps. Trec 40 pe listă pentru că nu toți vor avea timp de voi. Împărțiți-o între voi, ca să nu mergeți doi la același loc.</p>
+    <p class="done">fiecare are partea lui de firme, cu nume, adresă și telefon, în foaia comună.</p></div>
+    <div class="callout"><div class="k">Aveți nevoie de</div><ul><li>Google Maps</li><li>foaia de research de la mine</li></ul></div></div>
+
+  <div class="step"><div class="n">2</div><div class="body"><h3>Primele discuții, fără demo</h3><div class="who">din prima săptămână</div>
+    <p>Întrebările de mai jos nu au nevoie de demo, deci puteți începe imediat. Mergeți în salon când e liniște (dimineața, la deschidere) sau sunați. Zece minute ajung.</p>
+    <p class="done">ați făcut primele 10 discuții și le-ați trecut în foaie.</p></div>
+    <div class="callout"><div class="k">Aveți nevoie de</div><ul><li>cele 8 întrebări</li><li>telefonul, ca să notați</li></ul></div></div>
+
+  <div class="step"><div class="n">3</div><div class="body"><h3>Demo-ul</h3><div class="who">când vi-l dau eu</div>
+    <p>Pe telefonul vostru scrieți asistentului unui salon de probă, cu patronul lângă voi, și faceți o programare.</p>
+    <p class="done">fiecare dintre voi a făcut o programare de probă, singur, înainte de prima întâlnire.</p></div>
+    <div class="callout"><div class="k">Aveți nevoie de</div><ul><li>numărul de demo</li></ul></div></div>
+
+  <div class="step"><div class="n">4</div><div class="body"><h3>Precomanda</h3><div class="who">la sfârșitul fiecărei discuții cu demo</div>
+    <p>După demo spuneți prețul și întrebați direct dacă vor să fie printre primii. Dacă da, le trimiteți pe WhatsApp pagina de precomandă și o completează ei. „E interesant, mai vorbim” nu se pune ca precomandă.</p>
+    <p class="done">precomanda e completată de patron și o vedeți în foaie.</p></div>
+    <div class="callout"><div class="k">Aveți nevoie de</div><ul><li>pagina de precomandă</li></ul></div></div>
+
+  <div class="step"><div class="n">5</div><div class="body"><h3>Raportul de vineri</h3><div class="who">în fiecare vineri, 10 minute</div>
+    <p>Un mesaj scurt la mine: câte discuții, câte precomenzi, ce au zis cei care au refuzat. Refuzurile contează la fel de mult ca precomenzile.</p>
+    <p class="done">știu unde suntem fără să vă întreb.</p></div>
+    <div class="callout"><div class="k">Aveți nevoie de</div><ul><li>foaia completată</li></ul></div></div>
+</div>
+
+<h2>Cele 8 întrebări</h2>
+<p>Nu întrebați „ați folosi așa ceva?”, pentru că toată lumea zice da din politețe. Întrebați ce s-a întâmplat deja.</p>
+<ol class="list">
+  <li>Câte mesaje ați primit ieri? Vă puteți uita în telefon?</li>
+  <li>Folosiți WhatsApp simplu sau Business? De când aveți numărul?</li>
+  <li>Cine răspunde la mesaje? Și la cele de seara, când răspundeți?</li>
+  <li>Când ați pierdut ultima dată un client pentru că ați răspuns târziu?</li>
+  <li>Cum țineți programările?</li>
+  <li>Câți clienți nu vin la programare într-o săptămână?</li>
+  <li>Cât lasă un client, în medie?</li>
+  <li>Ați mai plătit pentru ceva care să rezolve asta?</li>
+</ol>
+<p><b>În foaie notați la fiecare:</b> firma, orașul, câte mesaje pe zi, WhatsApp simplu sau Business, cum ține programările, cât lasă un client, câți nu vin, ce a zis de preț, precomandă da sau nu. Fără nume de clienți de-ai lor și fără poze cu conversațiile lor.</p>
+
+<h2>Ce nu faceți</h2>
+<ul class="list">
+  <li>Nu luați bani de la nimeni, nici avans.</li>
+  <li>Nu mergeți la clinici sau cabinete medicale.</li>
+  <li>Nu promiteți clienți în plus, cifre sau termene.</li>
+  <li>Nu spuneți că asistentul e om.</li>
+  <li>Nu dați reduceri și nu schimbați prețul.</li>
+</ul>
+
+<h2>Ce urmează după 30 de discuții</h2>
+<div class="tw"><table>
+  <thead><tr><th>Precomenzi din 30</th><th>Ce facem</th></tr></thead>
+  <tbody>
+  <tr><td class="r"><b>5 sau mai multe</b></td><td>Deschid firma și construim primul client adevărat. De aici începeți să câștigați.</td></tr>
+  <tr><td class="r"><b>2–4</b></td><td>Ne uităm de ce au refuzat ceilalți, schimbăm ceva (prețul, tipul de firmă) și mai facem 15 discuții.</td></tr>
+  <tr><td class="r"><b>0–1</b></td><td>Ne oprim. Patronii nu vor asta acum, și e bine că am aflat fără să pierdem bani.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Banii voștri</h2>
+<p>Primiți <b>25% din setup</b> și <b>25% din abonament, în fiecare lună cât plătește clientul</b>. Dacă lucrați mai mulți la același client, împărțiți cele 25% în părți egale.</p>
+<div class="tw"><table>
+  <thead><tr><th>Un client adus de tine</th><th class="r">Din setup</th><th class="r">În fiecare lună</th><th class="r">Într-un an</th></tr></thead>
+  <tbody>
+  <tr><td>Mic</td><td class="r">125 lei</td><td class="r">200 lei</td><td class="r">2.525 lei</td></tr>
+  <tr><td>Mijloc</td><td class="r">250 lei</td><td class="r">375 lei</td><td class="r">4.750 lei</td></tr>
+  <tr><td>Mare</td><td class="r">500 lei</td><td class="r">625 lei</td><td class="r">8.000 lei</td></tr>
+  </tbody>
+</table></div>
+<p>Cu 5 clienți Mijloc aduși de tine iei 1.875 de lei pe lună, din fiecare lună în care plătesc.</p>
+<div class="note"><p><b>Cât facem research-ul nu câștigă nimeni, nici eu.</b> Comisionul pornește după ce există firma și primul client a plătit. Vă dau banii după ce au intrat banii de la client. Vi-i plătesc pe factură, deci aveți nevoie de un PFA (mai jos).</p></div>
+
+<h2>PFA-ul și taxele</h2>
+
+
+<h3 style="margin-top:28px">Cele trei taxe</h3>
+<ul class="list">
+  <li><b>CASS, asigurarea de sănătate: 10%</b> din ce câștigați.</li>
+  <li><b>Impozitul pe venit: 10%</b> din ce rămâne după CASS.</li>
+  <li><b>CAS, contribuția la pensie: 25%</b>, dar numai dacă treceți de <span class="mono">48.600 lei</span> pe an, cam 13 clienți Mijloc. Sub suma asta nu e obligatorie. Dacă ajungeți acolo, refacem calculul împreună.</li>
+</ul>
+
+<h3 style="margin-top:28px">Minimul la CASS și cine scapă de el</h3>
+<p>Dacă PFA-ul e singurul vostru venit, CASS-ul e de cel puțin <span class="mono">2.430 lei</span> pe an, chiar dacă ați câștigat mai puțin.</p>
+<p>Nu plătiți minimul, ci doar 10% din cât câștigați, dacă:</p>
+<ul class="list">
+  <li><b>aveți și un salariu</b> cu contract de muncă de cel puțin <span class="mono">24.300 lei</span> pe an (salariul minim, cel puțin 6 luni).</li>
+  <li><b>sunteți elevi, ucenici sau studenți și nu ați împlinit 26 de ani.</b> Ajunge adeverința de la școală sau facultate.</li>
+</ul>
+
+<h3 style="margin-top:28px">Cât puneți deoparte și cât vă rămâne</h3>
+<p>Taxele se plătesc o dată pe an, dar banii vin lunar. Din fiecare comision mutați suma din „Puneți deoparte” într-un cont separat. Coloana galbenă e a voastră.</p>
+<p><b>Dacă PFA-ul e singurul vostru venit</b></p>
+<div class="tw"><table class="tax"><thead><tr><th>Clienți</th><th class="r">Comision pe lună</th><th class="r">Puneți deoparte</th><th class="r">Vă rămâne</th></tr></thead><tbody><tr><td style="white-space:nowrap">3 Mijloc</td><td class="r">1.125 lei</td><td class="r">295 lei</td><td class="r you">830 lei</td></tr><tr><td style="white-space:nowrap">5 Mijloc</td><td class="r">1.875 lei</td><td class="r">370 lei</td><td class="r you">1.505 lei</td></tr><tr><td style="white-space:nowrap">10 Mijloc</td><td class="r">3.750 lei</td><td class="r">713 lei</td><td class="r you">3.038 lei</td></tr></tbody></table></div>
+<p style="margin-top:22px"><b>Dacă aveți și salariu sau sunteți elevi ori studenți sub 26 de ani</b></p>
+<div class="tw"><table class="tax"><thead><tr><th>Clienți</th><th class="r">Comision pe lună</th><th class="r">Puneți deoparte</th><th class="r">Vă rămâne</th></tr></thead><tbody><tr><td style="white-space:nowrap">3 Mijloc</td><td class="r">1.125 lei</td><td class="r">214 lei</td><td class="r you">911 lei</td></tr><tr><td style="white-space:nowrap">5 Mijloc</td><td class="r">1.875 lei</td><td class="r">356 lei</td><td class="r you">1.519 lei</td></tr><tr><td style="white-space:nowrap">10 Mijloc</td><td class="r">3.750 lei</td><td class="r">713 lei</td><td class="r you">3.038 lei</td></tr></tbody></table></div>
+<p class="small">Calculat pe un an întreg cu aceiași clienți, cu taxele pe 2026 (salariul minim de 4.050 lei). Din comisionul pe setup puneți deoparte cam o cincime. Tabelul pornește de la 3 clienți pentru că nu începem cu mai puțini: dacă research-ul nu arată destui patroni interesați, ne oprim înainte de orice PFA.</p>
+
+<h3 style="margin-top:28px">Calendarul banilor</h3>
+<div class="steps">
+  <div class="step"><div class="n">1</div><div class="body"><h3>În fiecare lună</h3><div class="who">după ce a plătit clientul</div>
+    <p>Îmi trimiteți factura pe comisionul lunii, eu vă plătesc în cont. Partea de pus deoparte merge direct în contul separat.</p></div></div>
+  <div class="step"><div class="n">2</div><div class="body"><h3>Tot anul</h3><div class="who">5 minute pe lună</div>
+    <p>Țineți evidența încasărilor într-un tabel. Modelul vi-l dau eu.</p></div></div>
+  <div class="step"><div class="n">3</div><div class="body"><h3>Până pe 25 mai, anul următor</h3><div class="who">o dată pe an</div>
+    <p>Depuneți online, pe ANAF, <b>Declarația unică</b> pentru anul trecut și plătiți taxele din contul separat. Prima o facem împreună.</p>
+    <p class="done">taxele sunt plătite și ce a rămas în contul separat e al vostru.</p></div></div>
+</div>
+<p>Exemplu: dacă începeți în martie 2027, taxele pe tot anul 2027 le plătiți până pe 25 mai 2028. Peste un an stau banii statului la voi, de aici contul separat.</p>
+
+<h3 style="margin-top:28px">De ce PFA, și nu altfel</h3>
+<p>M-am uitat în Codul fiscal dacă vă pot plăti la început fără PFA, cu impozitul reținut de mine. Nu se poate. Comisionul din vânzări e o prestare de servicii, deci venit din activități independente (art. 67), iar pentru asta legea cere înregistrare. Varianta „venituri din alte surse” (art. 114) le exclude pe cele din prestări de servicii. Iar banii primiți fără nicio hârtie, dacă îi găsește ANAF, se impozitează cu 70% (art. 117).</p>
+<p class="small">Codul fiscal (Legea 227/2015), forma la zi de pe <a href="https://legislatie.just.ro/Public/DetaliiDocument/171282">legislatie.just.ro</a> și <a href="https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm">ANAF</a>: art. 67 (activități independente), art. 114–115 (alte surse), art. 117 (surse neidentificate, 70%), art. 122 alin. (3) (Declarația unică, 25 mai), art. 154 (elevi și studenți sub 26 de ani), art. 170 și 174 alin. (6)–(8) (CASS la PFA, minimul și excepțiile).</p>
+
+<h2>Ce așteptați de la mine</h2>
+<div class="two">
+  <div><ul class="list">
+    <li>Demo-ul care merge pe telefoanele voastre.</li>
+    <li>Foaia de research și pagina de precomandă, gata făcute.</li>
+    <li>Răspuns în aceeași zi când întrebați ceva despre preț sau despre ce poate asistentul.</li>
+    <li>Construiesc și repar eu. Voi nu atingeți partea tehnică.</li>
+  </ul></div>
+  <div><ul class="list">
+    <li>Comisionul plătit la timp, după ce a plătit clientul.</li>
+    <li>Vedeți ce a plătit fiecare client adus de voi.</li>
+    <li>Prețurile le stabilesc eu. Dacă se schimbă, vă anunț înainte.</li>
+    <li>Totul scris pe hârtie și semnat de noi toți, înainte de primul client.</li>
+  </ul></div>
+</div>
+
+<h2>Ce aștept de la voi</h2>
+<div class="two">
+  <div><ul class="list">
+    <li>30 de discuții în 2–3 săptămâni, împărțite între voi.</li>
+    <li>Foaia completată după fiecare discuție, în aceeași zi.</li>
+    <li>Raportul de vineri, cu refuzuri cu tot.</li>
+  </ul></div>
+  <div><ul class="list">
+    <li>Spuneți ce e adevărat despre asistent, chiar dacă vinde mai greu.</li>
+    <li>Dacă nu mai aveți timp, spuneți din timp, ca să ne organizăm.</li>
+    <li>Ce aflați despre saloane (cifre, clienți) rămâne între noi.</li>
+  </ul></div>
+</div>
+</div>
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var els=document.querySelectorAll('.step,.tw,.two,.note,.tax tbody tr');
+  if(!('IntersectionObserver' in window)){return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el,i){el.classList.add('rv');if(el.tagName==='TR'){el.style.transitionDelay=(i%4)*90+'ms';}io.observe(el);});
+})();
+</script>
+</html>
